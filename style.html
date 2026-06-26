@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Missing You, My Love</title>
+
+  <!-- Cute fonts -->
+
+  <style>
+    :root{
+      --bg: #fff7fb;
+      --card: #ffffff;
+      --pink: #ffa9c9;
+      --rose: hsl(342, 86%, 67%);
+      --lav: #c7aef3;
+      --mint: #bff0d3;
+      --text: #623a57;
+      --shadow: 0 10px 25px rgba(97,57,86,0.12);
+    }
+
+    *{ box-sizing: border-box; }
+    html,body{
+      margin:0;
+      padding:0;
+      background: radial-gradient(1200px circle at 15% 0%, #ffeaf3 0%, var(--bg) 40%, #fff 100%);
+      color: var(--text);
+      font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    /* Floating hearts background */
+    .hearts{
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .heart{
+      position: absolute;
+      font-size: 22px;
+      animation: floatUp 12s linear infinite;
+      opacity: 0.65;
+      filter: drop-shadow(0 2px 6px rgba(0,0,0,0.15));
+    }
+    @keyframes floatUp{
+      0%{ transform: translateY(120%) translateX(0) rotate(0deg); opacity: 0; }
+      10%{ opacity: 0.8; }
+      100%{ transform: translateY(-120%) translateX(40px) rotate(360deg); opacity: 0; }
+    }
+
+    /* Layout */
+    header{
+      position: relative;
+      padding: 64px 24px 24px;
+      text-align: center;
+      z-index: 1;
+    }
+    .title{
+      font-family: "Sacramento", cursive;
+      font-size: clamp(42px, 6vw, 72px);
+      color: var(--rose);
+      margin: 0;
+      line-height: 1;
+      text-shadow: 0 2px 0 rgba(255,255,255,0.9);
+    }
+    .subtitle{
+      margin: 12px auto 0;
+      max-width: 800px;
+      font-weight: 500;
+      font-size: 16px;
+      color: #7a5670;
+    }
+
+    .container{
+      max-width: 1060px;
+      margin: 24px auto 80px;
+      padding: 0 20px;
+      z-index: 1;
+      position: relative;
+    }
+
+    /* Quote card */
+    .quote-card{
+      background: linear-gradient(160deg, #fff 0%, #fff6fa 100%);
+      border: 2px dashed #ffd1e2;
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 12px;
+      align-items: center;
+    }
+    .quote{
+      font-size: clamp(18px, 2.2vw, 24px);
+      line-height: 1.7;
+    }
+    .note{
+      background: #fff;
+      border-radius: 18px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid #ffe1ec;
+      font-size: 14px;
+      color: #6f4e64;
+    }
+
+    /* Couples grid */
+    .grid{
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+    .card{
+      position: relative;
+      background: var(--card);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      border: 1px solid #f6dbe7;
+      padding: 18px;
+      transition: transform .25s ease, box-shadow .25s ease;
+      overflow: hidden;
+    }
+    .card::before{
+      content:"";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, rgba(255,169,201,0.16), rgba(199,174,243,0.14));
+      opacity: 0;
+      transition: opacity .25s ease;
+    }
+    .card:hover{
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(97,57,86,0.16);
+    }
+    .card:hover::before{ opacity: 1; }
+
+    .emoji{
+      font-size: 44px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .caption{
+      font-weight: 600;
+      color: #684b65;
+      font-size: 15px;
+    }
+    .tag{
+      display:inline-block;
+      background: #ffe9f2;
+      color: #7a5670;
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid #ffd6e8;
+      margin-top: 8px;
+    }
+
+    /* Controls */
+    .controls{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-top: 22px;
+    }
+    .btn{
+      appearance:none;
+      border: none;
+      background: linear-gradient(135deg, var(--rose), var(--pink));
+      color: white;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 14px;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform .2s ease, filter .2s ease;
+    }
+    .btn:hover{ transform: translateY(-2px); filter: brightness(1.05); }
+    .btn.secondary{
+      background: linear-gradient(135deg, var(--lav), var(--mint));
+      color: #4e3b60;
+    }
+    .date{
+      border: 1.5px solid #ffd1e2;
+      border-radius: 12px;
+      padding: 8px 10px;
+      box-shadow: var(--shadow);
+      background: #fff;
+      color: var(--text);
+    }
+
+    /* Day counter pill */
+    .counter{
+      margin-top: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: #fffef6;
+      border: 1px dashed #ffe6a8;
+      color: #6b4c62;
+      box-shadow: var(--shadow);
+      font-size: 13px;
+    }
+
+    /* Sweet glow effect */
+    .glow{
+      position: absolute;
+      inset: -40%;
+      background: radial-gradient(300px circle at var(--x) var(--y), rgba(255,169,201,0.22), transparent 60%);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity .2s ease;
+    }
+    .card:hover .glow{ opacity: 1; }
+
+    footer{
+      text-align:center;
+      padding: 40px 20px 80px;
+      color:#7a5670;
+      font-size: 14px;
+    }
+
+    /* Responsive */
+    @media (max-width: 760px){
+      .quote-card{ grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Floating hearts background -->
+  <div class="hearts" aria-hidden="true" id="hearts"></div>
+
+  <header>
+    <h1 class="title">𝖎 𝖒𝖎𝖘𝖘 𝖞𝖔𝖚 𝖘𝖔 𝖒𝖚𝖈𝖍 𝖓𝖆𝖓𝖓𝖆✍</h1>
+    <p class="subtitle" id="typewriter">
+      You may be far away from me but i still feel your presence.
+    </p>
+  </header>
+
+  <main class="container">
+    <!-- Quote / intro block -->
+    <section class="quote-card">
+      <div class="quote">
+        “No matter how far you are, you live in the pocket of my heart.”<br/>
+        Let this page be a tiny hug you can open anytime.
+        <div class="controls">
+          <button class="btn" id="hugBtn">Send a hug</button>
+          <button class="btn secondary" id="rainBtn">Love rain</button>
+          <label>
+          </label>
+        </div>
+      </div>
+      <div class="note">
+        <img src="hand.jpeg" height="155px" width="155px"/>
+      </div>
+    </section>
+
+    <!-- Cute couples gallery -->
+    <section class="grid" aria-label="Cute couples">
+      <!-- Card template examples -->
+      <article class="card">
+        <div class="glow"></div>
+        <div class="emoji" aria-label="Couple with heart">
+          🧑‍❤️‍🧑 💖
+        </div>
+        <div class="caption">You & Me, always a team</div>
+        <span class="tag">Long-distance champions</span>
+      </article>
+
+      <article class="card">
+        <div class="glow"></div>
+        <div class="emoji" aria-label="Couple kiss">
+          👩‍❤️‍💋‍👨 🌙
+        </div>
+        <div class="caption">A kiss saved for midnight calls</div>
+        <span class="tag">Moonlight promises</span>
+      </article>
+
+      <article class="card">
+        <div class="glow"></div>
+        <div class="emoji" aria-label="Couple with hearts">
+          👨‍❤️‍👨 ✨
+        </div>
+        <div class="caption">We sparkle even miles apart</div>
+        <span class="tag">Star-crossed sweetness</span>
+      </article>
+
+      <article class="card">
+        <div class="glow"></div>
+        <div class="emoji" aria-label="Couple in love">
+          👩‍❤️‍👩 ☕
+        </div>
+        <div class="caption">Your good morning texts = my coffee</div>
+        <span class="tag">Daily warmth</span>
+      </article>
+
+      <article class="card">
+        <div class="glow"></div>
+        <div class="emoji" aria-label="Couple with heart">
+          🧕‍❤️‍🧔 🌧️
+        </div>
+        <div class="caption">Raindrops remind me of your laughter</div>
+        <span class="tag">Cozy memories</span>
+      </article>
+
+      <article class="card">
+        <div class="glow"></div>
+        <div class="emoji" aria-label="Couple holding hands">
+          👫 🎧
+        </div>
+        <div class="caption">Same playlist, same heartbeat</div>
+        <span class="tag">Love in stereo</span>
+      </article>
+
+      <article class="card">
+        <div class="glow"></div>
+        <div class="emoji" aria-label="Couple with heart">
+          👩‍❤️‍👨 🕊️
+        </div>
+        <div class="caption">Distance is just a number; us is forever</div>
+        <span class="tag">Faith + patience</span>
+      </article>
+
+      <article class="card">
+        <div class="glow"></div>
+        <div class="emoji" aria-label="Couple with love letter">
+          🧑‍❤️‍💋‍🧑 💌
+        </div>
+        <div class="caption">Every message feels like a hug</div>
+        <span class="tag">Texting butterflies</span>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    Crafted with love and a thousand tiny hearts. Replace any text or add photos to make it yours.
+  </footer>
+
+  <script>
+    // Typewriter effect for the subtitle
+    (function typewriter(){
+      const el = document.getElementById('typewriter');
+      const text = el.textContent.trim();
+      el.textContent = '';
+      let i = 0;
+      const speed = 28;
+      const write = () => {
+        el.textContent += text[i] || '';
+        i++;
+        if(i <= text.length){ requestAnimationFrame(write); }
+      };
+      write();
+    })();
+
+    // Floating hearts generator
+    const heartsContainer = document.getElementById('hearts');
+    const heartChars = ['💖','💗','💞','💕','💘','💝','💓'];
+    function spawnHeart(xPercent){
+      const h = document.createElement('div');
+      h.className = 'heart';
+      h.textContent = heartChars[Math.floor(Math.random()*heartChars.length)];
+      h.style.left = (xPercent ?? Math.random()*100) + '%';
+      h.style.bottom = '-10%';
+      h.style.animationDuration = (8 + Math.random()*6) + 's';
+      h.style.fontSize = (18 + Math.random()*26) + 'px';
+      heartsContainer.appendChild(h);
+      setTimeout(()=>h.remove(), 14000);
+    }
+    // Ambient hearts
+    setInterval(()=>spawnHeart(), 1600);
+
+    // “Send a hug” burst
+    const hugBtn = document.getElementById('hugBtn');
+    hugBtn.addEventListener('click', () => {
+      for(let i=0;i<16;i++){ setTimeout(()=>spawnHeart(50 + (Math.random()*20-10)), i*80); }
+      hugBtn.textContent = 'Hug sent 💌';
+      setTimeout(()=>hugBtn.textContent='Send a hug', 2000);
+    });
+
+    // “Love rain” mode (more hearts for a bit)
+    const rainBtn = document.getElementById('rainBtn');
+    let raining = false, rainTimer;
+    rainBtn.addEventListener('click', () => {
+      raining = !raining;
+      rainBtn.textContent = raining ? 'Love rain: ON ☔️' : 'Love rain: OFF';
+      clearInterval(rainTimer);
+      if(raining){
+        rainTimer = setInterval(()=> spawnHeart(), 400);
+        setTimeout(()=>{ // auto stop after 8s
+          raining = false;
+          rainBtn.textContent = 'Love rain';
+          clearInterval(rainTimer);
+        }, 8000);
+      }
+    });
+
+    // Day counter since selected date
+    const sinceDate = document.getElementById('sinceDate');
+    const dayCounter = document.getElementById('dayCounter');
+    const daysApartEl = document.getElementById('daysApart');
+    sinceDate.addEventListener('change', () => {
+      const d = new Date(sinceDate.value);
+      if(isNaN(d)) return;
+      const now = new Date();
+      const diff = Math.max(0, Math.floor((now - d) / (1000*60*60*24)));
+      daysApartEl.textContent = diff;
+      dayCounter.hidden = false;
+      // celebratory hearts
+      for(let i=0;i<10;i++){ setTimeout(()=>spawnHeart(10 + Math.random()*80), i*120); }
+    });
+
+    // Sweet glow following pointer on cards
+    document.querySelectorAll('.card').forEach(card=>{
+      const glow = card.querySelector('.glow');
+      card.addEventListener('pointermove', e=>{
+        const rect = card.getBoundingClientRect();
+        const x = ((e.clientX - rect.left)/rect.width)*100 + '%';
+        const y = ((e.clientY - rect.top)/rect.height)*100 + '%';
+        glow.style.setProperty('--x', x);
+        glow.style.setProperty('--y', y);
+      });
+      // Sprinkle a heart on hover
+      card.addEventListener('mouseenter', ()=> spawnHeart());
+    });
+  </script>
+</body>
+</html>
